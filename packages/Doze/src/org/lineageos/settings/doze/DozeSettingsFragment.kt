@@ -5,19 +5,25 @@
 
 package org.lineageos.settings.doze
 
+import android.graphics.Color
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import androidx.preference.EditTextPreference
 import androidx.preference.ListPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
 import androidx.preference.SwitchPreferenceCompat
 import com.android.settingslib.widget.MainSwitchPreference
 import com.android.settingslib.widget.SettingsBasePreferenceFragment
+import com.android.settingslib.widget.SliderPreference
 
 class DozeSettingsFragment :
     SettingsBasePreferenceFragment(), Preference.OnPreferenceChangeListener {
     private lateinit var alwaysOnDisplayPreference: SwitchPreferenceCompat
+    private lateinit var edgeLightPreference: SwitchPreferenceCompat
+    private lateinit var edgeLightColorPreference: ListPreference
+    private lateinit var edgeLightCustomColorPreference: EditTextPreference
 
     private var pickUpPreference: ListPreference? = null
     private var pocketPreference: SwitchPreferenceCompat? = null
@@ -36,6 +42,35 @@ class DozeSettingsFragment :
         alwaysOnDisplayPreference.isEnabled = dozeEnabled
         alwaysOnDisplayPreference.isChecked = Utils.isAlwaysOnEnabled(requireContext())
         alwaysOnDisplayPreference.onPreferenceChangeListener = this
+
+        edgeLightPreference = findPreference(Utils.EDGE_LIGHT)!!
+        edgeLightPreference.isEnabled = dozeEnabled
+        edgeLightPreference.isChecked = Utils.isEdgeLightEnabled(requireContext())
+        edgeLightPreference.onPreferenceChangeListener = this
+
+        val color = Utils.getEdgeLightColor(requireContext())
+        edgeLightColorPreference = findPreference(Utils.EDGE_LIGHT_COLOR)!!
+        edgeLightColorPreference.value =
+            color.toString().takeIf { it in edgeLightColorPreference.entryValues }
+                ?: Utils.EDGE_LIGHT_CUSTOM
+        edgeLightColorPreference.onPreferenceChangeListener = this
+
+        edgeLightCustomColorPreference = findPreference(Utils.EDGE_LIGHT_CUSTOM_COLOR)!!
+        edgeLightCustomColorPreference.text =
+            "#%06X".format(if (color == 0) 0xFFFFFF else color and 0xFFFFFF)
+        edgeLightCustomColorPreference.isVisible =
+            edgeLightColorPreference.value == Utils.EDGE_LIGHT_CUSTOM
+        edgeLightCustomColorPreference.onPreferenceChangeListener = this
+
+        findPreference<SliderPreference>(Utils.EDGE_LIGHT_THICKNESS)!!.apply {
+            value = Utils.getEdgeLightThickness(requireContext())
+            onPreferenceChangeListener = this@DozeSettingsFragment
+        }
+
+        findPreference<SliderPreference>(Utils.EDGE_LIGHT_SPEED)!!.apply {
+            value = Utils.getEdgeLightSpeed(requireContext())
+            onPreferenceChangeListener = this@DozeSettingsFragment
+        }
 
         val pickupSensorCategory =
             preferenceScreen.findPreference<PreferenceCategory>(Utils.CATEGORY_PICKUP_SENSOR)!!
@@ -72,6 +107,27 @@ class DozeSettingsFragment :
                 val isChecked = newValue as Boolean
                 Utils.enableAlwaysOn(requireContext(), isChecked)
             }
+            Utils.EDGE_LIGHT -> Utils.enableEdgeLight(requireContext(), newValue as Boolean)
+            Utils.EDGE_LIGHT_COLOR -> {
+                val custom = newValue == Utils.EDGE_LIGHT_CUSTOM
+                edgeLightCustomColorPreference.isVisible = custom
+                Utils.setEdgeLightColor(
+                    requireContext(),
+                    if (custom) {
+                        Color.parseColor(edgeLightCustomColorPreference.text)
+                    } else {
+                        (newValue as String).toInt()
+                    },
+                )
+            }
+            Utils.EDGE_LIGHT_CUSTOM_COLOR -> {
+                val color =
+                    runCatching { Color.parseColor(newValue as String) }.getOrNull() ?: return false
+                Utils.setEdgeLightColor(requireContext(), color or Color.BLACK)
+            }
+            Utils.EDGE_LIGHT_THICKNESS ->
+                Utils.setEdgeLightThickness(requireContext(), newValue as Int)
+            Utils.EDGE_LIGHT_SPEED -> Utils.setEdgeLightSpeed(requireContext(), newValue as Int)
             Utils.DOZE_ENABLE -> {
                 val isChecked = newValue as Boolean
                 Utils.enableDoze(requireContext(), isChecked)
@@ -83,6 +139,7 @@ class DozeSettingsFragment :
                 }
 
                 alwaysOnDisplayPreference.isEnabled = isChecked
+                edgeLightPreference.isEnabled = isChecked
                 pickUpPreference?.isEnabled = isChecked
                 pocketPreference?.isEnabled = isChecked
             }

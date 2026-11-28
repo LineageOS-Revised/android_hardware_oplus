@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="edge_light_title">Edge lighting</string>
+    <string name="edge_light_enable_title">Use edge lighting</string>
+    <string name="edge_light_summary">Light up the screen edges when a notification arrives</string>
+    <string name="edge_light_color_title">Color</string>
+    <string name="edge_light_color_accent">Accent</string>
+    <string name="edge_light_color_red">Red</string>
+    <string name="edge_light_color_orange">Orange</string>
+    <string name="edge_light_color_yellow">Yellow</string>
+    <string name="edge_light_color_green">Green</string>
+    <string name="edge_light_color_cyan">Cyan</string>
+    <string name="edge_light_color_blue">Blue</string>
+    <string name="edge_light_color_purple">Purple</string>
+    <string name="edge_light_color_pink">Pink</string>
+    <string name="edge_light_color_white">White</string>
+    <string name="edge_light_color_custom">Custom</string>
+    <string name="edge_light_custom_color_title">Custom color</string>
+    <string name="edge_light_thickness_title">Thickness</string>
+    <string name="edge_light_speed_title">Speed</string>
+    <string name="edge_light_custom_color_summary">Hex value, e.g. #FF5722</string>
+</resources>

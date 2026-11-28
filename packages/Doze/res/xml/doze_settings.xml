@@ -38,6 +38,53 @@
         android:persistent="false" />
 
     <PreferenceCategory
+        android:key="edge_light_category"
+        android:title="@string/edge_light_title">
+
+        <SwitchPreferenceCompat
+            android:key="doze_edge_light"
+            android:title="@string/edge_light_enable_title"
+            android:summary="@string/edge_light_summary"
+            android:persistent="false" />
+
+        <ListPreference
+            android:key="doze_edge_light_color"
+            android:dependency="doze_edge_light"
+            android:title="@string/edge_light_color_title"
+            android:entries="@array/edge_light_color_entries"
+            android:entryValues="@array/edge_light_color_values"
+            android:persistent="false"
+            app:useSimpleSummaryProvider="true" />
+
+        <EditTextPreference
+            android:key="doze_edge_light_custom_color"
+            android:dependency="doze_edge_light"
+            android:title="@string/edge_light_custom_color_title"
+            android:dialogMessage="@string/edge_light_custom_color_summary"
+            android:persistent="false"
+            app:useSimpleSummaryProvider="true" />
+
+        <com.android.settingslib.widget.SliderPreference
+            android:key="doze_edge_light_thickness"
+            android:dependency="doze_edge_light"
+            android:title="@string/edge_light_thickness_title"
+            android:max="24"
+            android:persistent="false"
+            app:min="4"
+            app:showSeekBarValue="true" />
+
+        <com.android.settingslib.widget.SliderPreference
+            android:key="doze_edge_light_speed"
+            android:dependency="doze_edge_light"
+            android:title="@string/edge_light_speed_title"
+            android:max="6"
+            android:persistent="false"
+            app:min="1"
+            app:showSeekBarValue="true" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
         android:key="pickup_sensor"
         android:title="@string/pickup_sensor_title">
 

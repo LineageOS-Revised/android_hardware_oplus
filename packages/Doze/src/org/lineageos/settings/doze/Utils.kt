@@ -24,6 +24,12 @@ object Utils {
 
     const val ALWAYS_ON_DISPLAY = "always_on_display"
     const val DOZE_ENABLE = "doze_enable"
+    const val EDGE_LIGHT = "doze_edge_light"
+    const val EDGE_LIGHT_COLOR = "doze_edge_light_color"
+    const val EDGE_LIGHT_CUSTOM_COLOR = "doze_edge_light_custom_color"
+    const val EDGE_LIGHT_CUSTOM = "custom"
+    const val EDGE_LIGHT_THICKNESS = "doze_edge_light_thickness"
+    const val EDGE_LIGHT_SPEED = "doze_edge_light_speed"
 
     const val CATEGORY_PICKUP_SENSOR = "pickup_sensor"
     const val CATEGORY_PROXIMITY_SENSOR = "proximity_sensor"
@@ -78,6 +84,78 @@ object Utils {
             0,
             UserHandle.USER_CURRENT,
         ) != 0
+    }
+
+    fun enableEdgeLight(context: Context, enable: Boolean): Boolean {
+        return Settings.Secure.putIntForUser(
+            context.contentResolver,
+            EDGE_LIGHT,
+            if (enable) 1 else 0,
+            UserHandle.USER_CURRENT,
+        )
+    }
+
+    fun isEdgeLightEnabled(context: Context): Boolean {
+        return Settings.Secure.getIntForUser(
+            context.contentResolver,
+            EDGE_LIGHT,
+            0,
+            UserHandle.USER_CURRENT,
+        ) != 0
+    }
+
+    fun setEdgeLightColor(context: Context, color: Int): Boolean {
+        return Settings.Secure.putIntForUser(
+            context.contentResolver,
+            EDGE_LIGHT_COLOR,
+            color,
+            UserHandle.USER_CURRENT,
+        )
+    }
+
+    fun getEdgeLightColor(context: Context): Int {
+        return Settings.Secure.getIntForUser(
+            context.contentResolver,
+            EDGE_LIGHT_COLOR,
+            0,
+            UserHandle.USER_CURRENT,
+        )
+    }
+
+    fun setEdgeLightThickness(context: Context, thickness: Int): Boolean {
+        return Settings.Secure.putIntForUser(
+            context.contentResolver,
+            EDGE_LIGHT_THICKNESS,
+            thickness,
+            UserHandle.USER_CURRENT,
+        )
+    }
+
+    fun getEdgeLightThickness(context: Context): Int {
+        return Settings.Secure.getIntForUser(
+            context.contentResolver,
+            EDGE_LIGHT_THICKNESS,
+            12,
+            UserHandle.USER_CURRENT,
+        )
+    }
+
+    fun setEdgeLightSpeed(context: Context, speed: Int): Boolean {
+        return Settings.Secure.putIntForUser(
+            context.contentResolver,
+            EDGE_LIGHT_SPEED,
+            speed,
+            UserHandle.USER_CURRENT,
+        )
+    }
+
+    fun getEdgeLightSpeed(context: Context): Int {
+        return Settings.Secure.getIntForUser(
+            context.contentResolver,
+            EDGE_LIGHT_SPEED,
+            3,
+            UserHandle.USER_CURRENT,
+        )
     }
 
     fun alwaysOnDisplayAvailable(context: Context): Boolean {
